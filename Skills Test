@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Miffy Fare Guide Registration</title>
+    <meta charset="UTF-8">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #ffe6f2, #ffd6eb);
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 420px;
+            margin: 50px auto;
+            background-color: #fff0f7;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.3);
+        }
+
+        h2 {
+            color: #ff4da6;
+        }
+
+        .miffy {
+            width: 90px;
+            margin-bottom: 10px;
+        }
+
+        input, select {
+            width: 92%;
+            padding: 10px;
+            margin: 6px 0;
+            border-radius: 10px;
+            border: 1px solid #ff99cc;
+        }
+
+        button {
+            width: 45%;
+            padding: 10px;
+            margin: 10px 5px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .register-btn {
+            background-color: #ff99cc;
+            color: white;
+        }
+
+        .register-btn:hover {
+            background-color: #ff66b3;
+        }
+
+        .reset-btn {
+            background-color: #ffcce6;
+        }
+
+        .error {
+            color: #cc0066;
+            font-size: 12px;
+        }
+
+        .fare-preview {
+            margin-top: 10px;
+            font-weight: bold;
+            color: #e60073;
+        }
+
+        .summary {
+            margin-top: 15px;
+            background-color: #ffe6f2;
+            padding: 10px;
+            border-radius: 10px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <img class="miffy" src="https://upload.wikimedia.org/wikipedia/en/7/7e/Miffy_character.png" alt="Miffy">
+
+    <h2>Fare Guide Registration 🐰</h2>
+
+    <form id="regForm">
+
+        <input type="text" id="fullname" placeholder="Full Name">
+        <div id="nameError" class="error"></div>
+
+        <input type="email" id="email" placeholder="Email Address">
+        <div id="emailError" class="error"></div>
+
+        <input type="password" id="password" placeholder="Password (min 6 chars)">
+        <div id="passError" class="error"></div>
+
+        <select id="userType">
+            <option value="">Select Passenger Type</option>
+            <option value="student">Student (20% Off)</option>
+            <option value="regular">Regular</option>
+            <option value="senior">Senior (30% Off)</option>
+        </select>
+        <div id="typeError" class="error"></div>
+
+        <div class="fare-preview" id="farePreview"></div>
+
+        <button type="submit" class="register-btn">Register</button>
+        <button type="reset" class="reset-btn">Clear</button>
+
+    </form>
+
+    <div class="summary" id="summaryBox"></div>
+
+</div>
+
+<script>
+
+let baseFare = 50; // base fare example
+
+// Real-time passenger type change
+document.getElementById("userType").addEventListener("change", function() {
+
+    let type = this.value;
+    let preview = document.getElementById("farePreview");
+
+    if (type === "student") {
+        preview.innerHTML = "Discounted Fare: ₱" + (baseFare * 0.8).toFixed(2);
+    } 
+    else if (type === "senior") {
+        preview.innerHTML = "Discounted Fare: ₱" + (baseFare * 0.7).toFixed(2);
+    } 
+    else if (type === "regular") {
+        preview.innerHTML = "Regular Fare: ₱" + baseFare.toFixed(2);
+    } 
+    else {
+        preview.innerHTML = "";
+    }
+
+});
+
+document.getElementById("regForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let fullname = document.getElementById("fullname").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value;
+    let userType = document.getElementById("userType").value;
+
+    let valid = true;
+
+    // Clear errors
+    document.getElementById("nameError").innerHTML = "";
+    document.getElementById("emailError").innerHTML = "";
+    document.getElementById("passError").innerHTML = "";
+    document.getElementById("typeError").innerHTML = "";
+
+    if (fullname === "") {
+        document.getElementById("nameError").innerHTML = "Full name required.";
+        valid = false;
+    }
+
+    if (email === "" || !email.includes("@")) {
+        document.getElementById("emailError").innerHTML = "Valid email required.";
+        valid = false;
+    }
+
+    if (password.length < 6) {
+        document.getElementById("passError").innerHTML = "Password must be at least 6 characters.";
+        valid = false;
+    }
+
+    if (userType === "") {
+        document.getElementById("typeError").innerHTML = "Select passenger type.";
+        valid = false;
+    }
+
+    if (valid) {
+
+        let summary = document.getElementById("summaryBox");
+        summary.style.display = "block";
+
+        summary.innerHTML = 
+            "🐰 Registration Successful! <br><br>" +
+            "Name: " + fullname + "<br>" +
+            "Email: " + email + "<br>" +
+            "Passenger Type: " + userType.toUpperCase();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
